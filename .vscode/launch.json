@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🍁 啟動 MapleStory TG Bot",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      "program": "${workspaceFolder}/cmd/bot/main.go",
+      "envFile": "${workspaceFolder}/.env",
+      "showLog": true
+    }
+  ]
+}

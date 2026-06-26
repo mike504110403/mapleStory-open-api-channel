@@ -1,0 +1,17 @@
+# 環境變數（絕對不可上傳）
+.env
+.env.local
+.env.*.local
+
+# Go build artifacts
+/bin/
+*.exe
+*.test
+*.out
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.swp

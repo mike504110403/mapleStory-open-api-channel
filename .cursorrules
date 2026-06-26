@@ -1,0 +1,27 @@
+# MapleStory TG Bot — Cursor Rules
+
+## 專案簡介
+Golang Telegram Bot，串接 MapleStory Taiwan Open API。
+使用者可透過 Telegram 頻道指令與按鈕查詢遊戲資訊。
+
+## 技術棧
+- Language: Go 1.22+
+- Telegram SDK: gopkg.in/telebot.v3
+- Config: 環境變數（godotenv 讀取 .env）
+
+## 禁止事項
+- 禁止 hardcode Bot Token、API Key 或任何機敏資訊
+- 禁止直接在非 config 套件呼叫 os.Getenv
+- 禁止將 .env 加入 git
+
+## 目錄結構
+```
+cmd/bot/main.go          — 程式入口
+internal/config/         — 設定與環境變數
+internal/bot/            — Bot 初始化與生命週期
+internal/handler/        — 指令 / 按鈕 handlers
+internal/middleware/     — Logging、錯誤攔截
+```
+
+## 回應語言
+所有 Telegram 回應訊息一律使用繁體中文。

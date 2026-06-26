@@ -1,0 +1,25 @@
+---
+description: MapleStory TG Bot 專案慣例（始終套用）
+alwaysApply: true
+---
+
+# 專案慣例
+
+## 專案背景
+此專案是一個 Golang Telegram Bot，串接 MapleStory Taiwan Open API，
+讓使用者在 Telegram 頻道中透過指令與按鈕查詢遊戲資訊。
+
+## 重要原則
+- 機敏資訊（Bot Token、API Key 等）**一律**用環境變數，禁止 hardcode
+- Telegram bot 使用 `gopkg.in/telebot.v3` 函式庫
+- 設定集中在 `internal/config/config.go`
+- 所有回應使用繁體中文（Traditional Chinese）
+
+## 分層架構
+```
+config → bot → handler → (未來) maplestory client
+```
+
+## Git
+- commit message 使用英文
+- 機敏檔案（`.env`）不得加入版控，已列入 `.gitignore`

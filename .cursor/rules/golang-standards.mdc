@@ -1,0 +1,43 @@
+---
+description: Golang 編碼規範與專案慣例
+globs: **/*.go
+alwaysApply: false
+---
+
+# Golang 編碼規範
+
+## 套件結構
+- `cmd/` — 各應用程式進入點 (main packages)
+- `internal/` — 內部套件，不對外暴露
+- `internal/bot/` — Telegram bot 核心邏輯
+- `internal/config/` — 環境變數與設定
+- `internal/handler/` — Telegram 指令與回呼處理器
+- `internal/middleware/` — Bot middleware (日誌、錯誤處理等)
+- `pkg/` — 可對外共用的工具套件
+
+## 命名慣例
+- 檔案名稱使用 snake_case（例：`bot_handler.go`）
+- 介面名稱以描述行為為主（例：`Sender`、`Handler`）
+- 錯誤變數前綴 `Err`（例：`ErrNotFound`）
+
+## 錯誤處理
+```go
+// ❌ 不好
+if err != nil {
+    return err
+}
+
+// ✅ 好 — 包裝錯誤以保留脈絡
+if err != nil {
+    return fmt.Errorf("fetchCharacter: %w", err)
+}
+```
+
+## 環境變數
+- 所有機敏設定（token、API key）必須從環境變數讀取
+- 使用 `internal/config` 集中管理，禁止在其他地方直接讀取 `os.Getenv`
+- 提供 `.env.example` 列出所有必要變數
+
+## 日誌
+- 使用 `log/slog` 結構化日誌
+- 統一使用 `slog.Error`、`slog.Info`、`slog.Debug`
